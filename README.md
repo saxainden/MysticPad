@@ -187,6 +187,8 @@ npm run dist:linux:arch
 sudo pacman -U release/mysticpad-*.pacman
 ```
 
+Building the Arch package on Debian/Ubuntu needs `bsdtar` from `libarchive-tools`.
+
 AppImage on Arch also needs `fuse2`:
 
 ```bash
