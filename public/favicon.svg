@@ -1,6 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#b4532a"/>
-  <path d="M18 14h22l8 8v28a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fbf6ee"/>
-  <path d="M40 14v8h8" fill="#e8d3c0"/>
-  <path d="M22 30h20M22 37h16M22 44h12" stroke="#b4532a" stroke-width="2.4" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#1B174C"/>
+  <rect x="2.2" y="2.2" width="59.6" height="59.6" rx="12.2" stroke="#C9A24A" stroke-opacity="0.35" stroke-width="1.4"/>
+  <path d="M18.5 11.5h22l8 8V50a4 4 0 0 1-4 4h-26a4 4 0 0 1-4-4V15.5a4 4 0 0 1 4-4z" fill="#F6EEDC"/>
+  <path d="M40.5 11.5v6.2c0 1.1.9 2 2 2H48.5l-8-8.2z" fill="#E0BE72"/>
+  <path d="M20.5 26.5h22M20.5 31.5h17M20.5 36.5h13" stroke="#C4B08A" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M23 45.5c3.4-4.2 8-4.2 11.4 0 2.6 3.2 6.4 3.2 9.2.4" stroke="#D4A24A" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="23" cy="45.5" r="2.3" fill="#C4923A"/>
+  <circle cx="34.4" cy="45.5" r="2.3" fill="#1B174C"/>
+  <circle cx="43.6" cy="45.9" r="2.3" fill="#C4923A"/>
+  <path d="M49.2 8.2l1.6 3.2 3.2 1.6-3.2 1.6-1.6 3.2-1.6-3.2-3.2-1.6 3.2-1.6 1.6-3.2z" fill="#F4DC96"/>
 </svg>
