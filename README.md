@@ -143,7 +143,7 @@ npm run import-vpdoc -- ./MyNotes.vpdoc ./imported-notebook
 
 Build on the target operating system when you can. `electron-builder` can produce some Windows artifacts from Linux, but macOS `.dmg` builds need macOS.
 
-If `NODE_ENV=production` is set, run `npm install --include=dev` first so `electron-builder` and the other packaging tools are available.
+If `NODE_ENV=production` is set, run `npm install --include=dev` first so `electron-builder`, TypeScript, and the other packaging tools are available.
 
 ```bash
 # Linux: AppImage, .deb, .rpm, and Arch .pacman
@@ -163,6 +163,29 @@ npm run dist:win
 ```
 
 Artifacts are written to `release/`. The installer product name is **MysticPad**.
+
+### Troubleshooting `tsc: command not found`
+
+`npm run build` and the `dist:*` scripts run `tsc -b` before Vite. If that fails with `tsc: command not found`, TypeScript is missing from `node_modules`, often because npm skipped development dependencies.
+
+Check whether `tsc` is installed and whether npm is configured to skip dev dependencies:
+
+```bash
+ls node_modules/.bin/tsc
+npm config get omit
+```
+
+If `npm config get omit` prints `dev`, clear it:
+
+```bash
+npm config delete omit
+```
+
+Then reinstall development dependencies:
+
+```bash
+NODE_ENV=development npm install --include=dev
+```
 
 ### Debian / Ubuntu
 
@@ -199,8 +222,26 @@ sudo pacman -S fuse2
 
 ```bash
 npm run dist:linux:appimage
+```
+
+To build a fresh AppImage without invoking `tsc` (Vite compiles TypeScript directly):
+
+```bash
+npx vite build && npx electron-builder --linux AppImage
+```
+
+That writes `release/MysticPad-0.1.0.AppImage`, or the current version's AppImage in `release/`.
+
+If the file is not executable yet:
+
+```bash
 chmod +x release/MysticPad-*.AppImage
-./release/MysticPad-*.AppImage
+```
+
+Launch an already-built AppImage with:
+
+```bash
+./release/MysticPad-0.1.0.AppImage
 ```
 
 AppImage requires FUSE. On Debian/Ubuntu install `libfuse2`; on Fedora install `fuse fuse-libs`.
