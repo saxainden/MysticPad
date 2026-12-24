@@ -22,6 +22,25 @@ function defaultNotebookPath() {
   return path.join(app.getPath('documents'), 'MysticPad Notebook')
 }
 
+function resolveAppIcon() {
+  const candidates = [
+    process.resourcesPath ? path.join(process.resourcesPath, 'icon.png') : null,
+    process.resourcesPath ? path.join(process.resourcesPath, 'icons', '512x512.png') : null,
+    path.join(__dirname, '..', 'build', 'icon.png'),
+    path.join(__dirname, '..', 'build', 'icons', '512x512.png'),
+    path.join(app.getAppPath(), 'build', 'icon.png'),
+  ]
+  for (const candidate of candidates) {
+    if (!candidate) continue
+    try {
+      if (fs.existsSync(candidate)) return candidate
+    } catch {
+      // Ignore unreadable candidate paths and keep looking.
+    }
+  }
+  return undefined
+}
+
 function readState() {
   try {
     return JSON.parse(fs.readFileSync(stateFile(), 'utf8'))
@@ -98,6 +117,7 @@ async function unzipIfNeeded(filePath, bytes) {
 }
 
 function createWindow() {
+  const icon = resolveAppIcon()
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 840,
@@ -105,6 +125,7 @@ function createWindow() {
     minHeight: 520,
     title: 'MysticPad',
     backgroundColor: '#f4efe6',
+    ...(icon ? { icon } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,

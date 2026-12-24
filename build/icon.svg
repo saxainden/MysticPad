@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="24" x2="464" y2="488" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2C2674"/>
+      <stop offset="0.55" stop-color="#1B174C"/>
+      <stop offset="1" stop-color="#100E2C"/>
+    </linearGradient>
+    <linearGradient id="page" x1="132" y1="78" x2="392" y2="430" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF6EA"/>
+      <stop offset="1" stop-color="#E8D9B8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="332" y1="86" x2="404" y2="158" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3E2B4"/>
+      <stop offset="1" stop-color="#D4B06A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="168" y1="300" x2="360" y2="392" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4DC96"/>
+      <stop offset="1" stop-color="#C4923A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="256" cy="168" r="210" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6A5CFF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#6A5CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="112" fill="url(#glow)"/>
+  <rect x="18" y="18" width="476" height="476" rx="98" stroke="#C9A24A" stroke-opacity="0.28" stroke-width="6"/>
+
+  <!-- Notebook page -->
+  <path d="M148 92h176l64 64v248c0 18-14 32-32 32H148c-18 0-32-14-32-32V124c0-18 14-32 32-32z" fill="url(#page)"/>
+  <path d="M324 92v48c0 9 7 16 16 16h48L324 92z" fill="url(#fold)"/>
+  <path d="M324 92l64 64h-48c-9 0-16-7-16-16V92z" fill="#E8C878" fill-opacity="0.55"/>
+
+  <!-- Ruled wiki lines -->
+  <path d="M164 196h168" stroke="#C4B08A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M164 232h140" stroke="#C4B08A" stroke-width="12" stroke-linecap="round"/>
+  <path d="M164 268h112" stroke="#C4B08A" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Connected wiki link nodes -->
+  <path d="M196 348c28-36 64-36 92 0 22 28 52 28 76 4" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="196" cy="348" r="22" fill="#1B174C"/>
+  <circle cx="196" cy="348" r="14" fill="url(#gold)"/>
+  <circle cx="288" cy="348" r="22" fill="#1B174C"/>
+  <circle cx="288" cy="348" r="14" fill="#FBF6EA"/>
+  <circle cx="364" cy="352" r="22" fill="#1B174C"/>
+  <circle cx="364" cy="352" r="14" fill="url(#gold)"/>
+
+  <!-- Mystic diamond sparkle -->
+  <path d="M392 78l14 28 28 14-28 14-14 28-14-28-28-14 28-14 14-28z" fill="#F4DC96"/>
+  <path d="M392 96l7 14 14 7-14 7-7 14-7-14-14-7 14-7 7-14z" fill="#FFF8E4"/>
+</svg>

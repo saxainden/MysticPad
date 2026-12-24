@@ -3,9 +3,16 @@
   "private": true,
   "version": "0.1.0",
   "description": "MysticPad is a Markdown personal wiki for Linux, macOS, Windows, and the web.",
+  "homepage": "https://github.com/saxainden/MysticPad",
+  "license": "MIT",
+  "author": "John Julian <saxainden@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saxainden/MysticPad.git"
+  },
+  "desktopName": "mysticpad.desktop",
   "type": "module",
   "main": "electron/main.cjs",
-  "author": "MysticPad",
   "scripts": {
     "dev": "vite",
     "dev:electron": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && cross-env MYSTICPAD_DEV_URL=http://127.0.0.1:5173 electron .\"",
@@ -14,7 +21,11 @@
     "test": "vitest run",
     "lint": "oxlint",
     "import-vpdoc": "tsx scripts/import-vpdoc.ts",
-    "dist:linux": "npm run build && electron-builder --linux AppImage deb",
+    "dist:linux": "npm run build && electron-builder --linux AppImage deb rpm pacman",
+    "dist:linux:appimage": "npm run build && electron-builder --linux AppImage",
+    "dist:linux:deb": "npm run build && electron-builder --linux deb",
+    "dist:linux:rpm": "npm run build && electron-builder --linux rpm",
+    "dist:linux:arch": "npm run build && electron-builder --linux pacman",
     "dist:mac": "npm run build && electron-builder --mac dmg",
     "dist:win": "npm run build && electron-builder --win nsis",
     "dist": "npm run build && electron-builder"
@@ -60,31 +71,66 @@
   "build": {
     "appId": "com.mysticpad.app",
     "productName": "MysticPad",
+    "copyright": "Copyright © 2026 John Julian",
+    "icon": "build/icon.png",
     "files": [
       "dist/**",
       "electron/**",
       "package.json"
     ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "build/icons",
+        "to": "icons"
+      }
+    ],
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "build"
     },
     "linux": {
       "target": [
         "AppImage",
-        "deb"
+        "deb",
+        "rpm",
+        "pacman"
       ],
-      "category": "Office"
+      "icon": "build/icons",
+      "category": "Office",
+      "synopsis": "Markdown personal wiki",
+      "description": "MysticPad is a Markdown personal wiki for Linux, macOS, Windows, and the web.",
+      "maintainer": "John Julian <saxainden@gmail.com>",
+      "vendor": "John Julian",
+      "executableName": "mysticpad",
+      "syncDesktopName": true,
+      "desktop": {
+        "entry": {
+          "Name": "MysticPad",
+          "Comment": "Markdown personal wiki with instant wiki links",
+          "Categories": "Office;Utility;",
+          "Keywords": "wiki;markdown;notes;notebook;",
+          "StartupWMClass": "mysticpad",
+          "Terminal": "false",
+          "Type": "Application"
+        }
+      }
     },
     "mac": {
       "target": [
         "dmg"
       ],
-      "category": "public.app-category.productivity"
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png"
     },
     "win": {
       "target": [
         "nsis"
-      ]
+      ],
+      "icon": "build/icon.png"
     }
   }
 }

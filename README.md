@@ -68,6 +68,12 @@ npm install
 npm run dev
 ```
 
+If `NODE_ENV=production` is set, install development tools as well:
+
+```bash
+npm install --include=dev
+```
+
 Open the local URL Vite prints. The browser notebook is saved in IndexedDB and starts with starter pages that explain select-to-link, plus a sample nested `Guides` folder and `files/hello.sh`.
 
 Useful web actions:
@@ -86,6 +92,8 @@ The web preview is useful for trying MysticPad quickly. For Dropbox or Google Dr
 npm install
 npm run dev:electron
 ```
+
+If `NODE_ENV=production` is set, use `npm install --include=dev` so Electron and the other build tools are installed.
 
 Desktop notebooks are folders, not a single SQLite file. Each page is a Markdown file with lightweight YAML frontmatter (`title`, `id`, `created`, `updated`). Nested pages live in subdirectories such as `Guides/Using Folders.md`. Attachments live in `attachments/`, scripts and other files live in `files/` or any folder you choose. A rebuildable index cache is stored outside the notebook folder in the app's user-data directory.
 
@@ -135,9 +143,17 @@ npm run import-vpdoc -- ./MyNotes.vpdoc ./imported-notebook
 
 Build on the target operating system when you can. `electron-builder` can produce some Windows artifacts from Linux, but macOS `.dmg` builds need macOS.
 
+If `NODE_ENV=production` is set, run `npm install --include=dev` first so `electron-builder` and the other packaging tools are available.
+
 ```bash
-# Linux: AppImage and .deb
+# Linux: AppImage, .deb, .rpm, and Arch .pacman
 npm run dist:linux
+
+# Linux, one format at a time
+npm run dist:linux:appimage
+npm run dist:linux:deb
+npm run dist:linux:rpm
+npm run dist:linux:arch
 
 # macOS: .dmg
 npm run dist:mac
@@ -147,6 +163,47 @@ npm run dist:win
 ```
 
 Artifacts are written to `release/`. The installer product name is **MysticPad**.
+
+### Debian / Ubuntu
+
+```bash
+npm run dist:linux:deb
+sudo apt install ./release/mysticpad_*.deb
+```
+
+### Fedora / RHEL / openSUSE
+
+```bash
+npm run dist:linux:rpm
+sudo dnf install ./release/mysticpad-*.rpm
+```
+
+On openSUSE, use `sudo zypper install ./release/mysticpad-*.rpm`.
+
+### Arch Linux
+
+```bash
+npm run dist:linux:arch
+sudo pacman -U release/mysticpad-*.pacman
+```
+
+Building the Arch package on Debian/Ubuntu needs `bsdtar` from `libarchive-tools`.
+
+AppImage on Arch also needs `fuse2`:
+
+```bash
+sudo pacman -S fuse2
+```
+
+### AppImage
+
+```bash
+npm run dist:linux:appimage
+chmod +x release/MysticPad-*.AppImage
+./release/MysticPad-*.AppImage
+```
+
+AppImage requires FUSE. On Debian/Ubuntu install `libfuse2`; on Fedora install `fuse fuse-libs`.
 
 You can also run a production build of the web UI with:
 
